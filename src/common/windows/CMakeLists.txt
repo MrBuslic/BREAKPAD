@@ -7,6 +7,16 @@ enable_language(CXX)
 add_definitions(-DUNICODE)
 add_definitions(-D_UNICODE)
 
+macro(check_env varname)
+	if (NOT DEFINED ENV{${varname}})
+		message(FATAL_ERROR "Environment variable '${varname}' is not set")
+	else()
+		message("Found ${varname}")
+	endif()
+endmacro()
+
+check_env(VSINSTALLDIR)
+
 include_directories("$ENV{VSINSTALLDIR}/DIA SDK/include")
 link_directories("$ENV{VSINSTALLDIR}/DIA SDK/lib")
 
