@@ -56,8 +56,13 @@
 #ifdef HAVE_MACH_O_NLIST_H
 #include <mach-o/nlist.h>
 #elif defined(HAVE_A_OUT_H)
-#include <a.out.h>
+#include <linux/a.out.h>
 #endif
+
+#if !defined (N_UNDF)
+#define N_UNDF 0
+#endif
+
 
 #include <string>
 #include <vector>
