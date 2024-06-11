@@ -7,7 +7,7 @@ enable_language(CXX)
 add_definitions(-DUNICODE)
 add_definitions(-D_UNICODE)
 
-include_directories(${breakpad_SOURCE_DIR}/../../)
+include_directories(${breakpad_SOURCE_DIR})
 
 if(WIN32)
 add_subdirectory(client/windows)
